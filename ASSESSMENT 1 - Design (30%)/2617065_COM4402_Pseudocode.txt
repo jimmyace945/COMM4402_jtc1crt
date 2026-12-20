@@ -1,0 +1,110 @@
+STUDENT NUMBER: [2617065]
+STUDENT NAME:   [Jimmy Tsibu Cromwell]
+MODULE CODE:    COM4402
+MODULE TITLE:   Programming
+ASSIGNMENT:     Quiz Program Pseudocode (15% of module grade)
+================================================================================
+
+*** IMPORTANT SUBMISSION INSTRUCTIONS ***
+
+SAVE THIS FILE AS: YOUR_STUDENTNUMBER_COM4402_Pseudocode.txt
+Example: 2533125_COM4402_Pseudocode.txt
+
+Submit ONLY to the PSEUDOCODE Moodle submission link (NOT flowchart link).
+
+Requirements Checklist - Tick when complete:
+[X] Describes ALL 8 required components from assignment brief
+[X] Uses proper indentation for program structure
+[X] Written in plain English (no programming language syntax)
+[X] Data structures explicitly named (LIST, TUPLE, etc.)
+[X] File saved as .txt format (not Word/PDF)
+[X] Correct filename format used
+
+*** PROGRAM FLOW DESCRIPTION ***
+
+1. INITIALISATION
+   - Create lists to store quiz questions, multiple choice options, and correct answers
+   - Set score variable to zero
+   - Set question counter to start position
+
+2. MAIN PROGRAM LOOP
+   - Continue until all questions have been presented
+
+3. QUESTION PRESENTATION
+   - Display current question to user
+   - Show all four multiple choice options (A, B, C, D)
+
+4. USER INPUT
+   - Accept student's answer choice from keyboard
+
+5. ANSWER VALIDATION
+   - Compare user's selection against stored correct answer
+   - Decision: is answer correct or incorrect?
+
+6. SCORING PROCESS
+   - If correct: increment score by 1
+   - Display feedback message (correct/incorrect)
+
+7. ITERATION
+   - Move to next question in sequence
+   - Return to step 3 until loop completes
+
+8. PROGRAM TERMINATION
+   - Display final score out of total questions
+   - Calculate and show percentage score
+   - End program
+
+*** PSEUDOCODE STARTS BELOW THIS LINE ***
+
+BEGIN
+     SET questions TO LIST ["Which of these should you NOT do on social media?", "Which of these is a bad way to protect your password?", "What should you                                                                                                               
+         do if you log on to public Wi-Fi?", "Which of these is a misuse of AI?", "Which of these is NOT a type of phishing?"]
+
+     SET options TO LIST [
+         ["A) replace used password", "B) setting a private account", "C) sharing your location", "D) check ambiguous messages"],
+         ["A) sharing it with someone else", "B) skipping common passwords", "C) using randomness", "D) creating unique passwords"],
+         ["A) accepting pop-up prompts", "B) turning off file sharing", "C) using the network for sensitive tasks", "D) using auto-connect"],
+         ["A) helping with complex topics", "B) using it as a learning tool", "C) helping with your recipes", "D) using it to breach people's privacy"],
+         ["A) smishing", "B) quishing", "C) tishing", "D) bulk phishing"] 
+         ]
+     
+     SET rightAnswers TO LIST ["C", "A", "B", "D", "C"]
+     SET score TO 0 
+     SET questionTally TO 0
+     SET totalQuestions TO LENGTH OF questions 
+
+     WHILE questionTally < totalQuestions DO 
+         OUTPUT questions[questionTally]
+         OUTPUT options[questionTally]
+         OUTPUT "Select the correct option (A, B, C or D)"
+         INPUT studentAnswer
+         SET studentAnswer TO  UPPERCASE OF studentAnswer 
+         WHILE studentAnswer NOT IN ["A", "B", "C", "D"] DO
+             OUTPUT "Invalid selection. Choose between A, B, C or D"
+             INPUT studentAnswer 
+             SET studentAnswer TO UPPERCASE OF studentAnswer 
+         ENDWHILE
+         IF studentAnswer = rightAnswers[questionTally] THEN
+             OUTPUT "Correct answer!"
+             SET score TO score + 1 
+         ELSE 
+            OUTPUT "Wrong answer!"     
+         ENDIF 
+         SET questionTally TO questionTally + 1
+     ENDWHILE
+
+     OUTPUT "Your score is ", score, " out of ", totalQuestions
+     SET percentage TO (score / totalQuestions) * 100 
+     OUTPUT "Your percentage is ", percentage, "%"
+END
+
+*** DECLARTION OF TOOLS USED  ***
+
+- Notepad used to write and edit pseudocode
+- Pycharm used to upload the pseudocode on Github 
+
+*** Generative AI ***
+
+- AI was used to correct typing mistakes, such as missing commas and spaces 
+- AI was used to correct spelling mistakes 
+- AI was used to explain the Pseudocode rules and styleguidelines 
